@@ -1,0 +1,30 @@
+[project]
+name = "llm-client"
+version = "0.1.0"
+description = "Простой llm компонент, работающий как самостоятельный компонент и управляемый оркестратором."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pytest>=9.1.1",
+    "typer>=0.26.7",
+    "llama-cpp-python==0.3.30",
+    "infrastructure-message-bus @ git+https://github.com/Mike2024New/infrastructure2.git@main#subdirectory=packages/infrastructure_message_bus",
+    "infrastructure-settings-manager @ git+https://github.com/Mike2024New/infrastructure2.git@main#subdirectory=packages/infrastructure_settings_manager",
+    "infrastructure-builder @ git+https://github.com/Mike2024New/infrastructure2.git@main#subdirectory=packages/infrastructure_builder",
+    "infrastructure-cli-utils @ git+https://github.com/Mike2024New/infrastructure2.git@main#subdirectory=packages/infrastructure_cli_utils",
+    "infrastructure-http-clients @ git+https://github.com/Mike2024New/infrastructure2.git@main#subdirectory=packages/infrastructure_http_clients",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+norecursedirs = [
+    "resources",
+    ".venv",
+    "releases",
+]
+pythonpath = [
+    ".",
+]
+markers = []
